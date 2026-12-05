@@ -1,8 +1,12 @@
 [Unit]
-Description=Create a verified www2 Observatory snapshot
-Requires=docker.service
-After=docker.service
-
+Description=Create a verified www2 Observatory online snapshot
 [Service]
 Type=oneshot
-ExecStart=/usr/bin/docker compose -f /opt/server/projects/www2-observatory/docker-compose.yml exec -T observatory /app/observatory backup --state /data --output /backups --keep 14
+UMask=0077
+RuntimeDirectory=www2-observatory-backup
+RuntimeDirectoryMode=0755
+BindPaths=/srv/apps/projects/www2-observatory/state:/run/www2-observatory-backup/state /srv/apps/projects/www2-observatory/backups:/run/www2-observatory-backup/backups
+TimeoutStartSec=10min
+ExecStart=/usr/bin/setpriv --reuid=10001 --regid=10001 --clear-groups /usr/bin/python3 /usr/local/libexec/www2-observatory/backup.py --state /run/www2-observatory-backup/state --output /run/www2-observatory-backup/backups --keep 14
+Restart=on-failure
+RestartSec=30min

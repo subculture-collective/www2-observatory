@@ -5,10 +5,11 @@ import pathlib
 import shutil
 
 
-PROJECT = pathlib.Path("/opt/server/projects/www2-observatory")
-CADDY = pathlib.Path("/opt/server/management/config/caddy")
-AUTHELIA = pathlib.Path("/opt/server/management/config/authelia/configuration.yml")
+PROJECT = pathlib.Path("/srv/apps/projects/www2-observatory")
+CADDY = pathlib.Path("/srv/apps/management/config/caddy")
+AUTHELIA = pathlib.Path("/srv/apps/management/config/authelia/configuration.yml")
 RESTIC = pathlib.Path("/usr/local/sbin/almaz-router-restic-backup.sh")
+LIBEXEC = pathlib.Path("/usr/local/libexec/www2-observatory")
 SYSTEMD = pathlib.Path("/etc/systemd/system")
 STAMP = datetime.datetime.now(datetime.UTC).strftime("%Y%m%dT%H%M%SZ")
 
@@ -95,16 +96,18 @@ def main() -> None:
     )
 
     restic_include = (
-        "  [[ -e /opt/server/projects/www2-observatory/backups ]] "
-        "&& printf '%s\\n' /opt/server/projects/www2-observatory/backups >> \"$list\"\n"
+        "  [[ -e /srv/apps/projects/www2-observatory/backups ]] "
+        "&& printf '%s\\n' /srv/apps/projects/www2-observatory/backups >> \"$list\"\n"
     )
     insert_once(
         RESTIC,
         "}\ndump_optional_postgres()",
         restic_include,
-        "printf '%s\\n' /opt/server/projects/www2-observatory/backups",
+        "printf '%s\\n' /srv/apps/projects/www2-observatory/backups",
     )
 
+    LIBEXEC.mkdir(parents=True, exist_ok=True)
+    shutil.copy2(PROJECT / "scripts/backup.py", LIBEXEC / "backup.py")
     for name in ("www2-observatory-backup.service", "www2-observatory-backup.timer"):
         shutil.copy2(PROJECT / "deploy/almaz" / name, SYSTEMD / name)
 

@@ -20,7 +20,7 @@ www2.onnwee.me {
 }
 ```
 
-On Almaz this maps to `/opt/server/management/data/caddy/logs/www2`. Mount only that directory read-only into the observatory container. The dedicated directory and the `OBS_ALLOWED_HOSTS=www2.onnwee.me` check prevent other virtual hosts from entering the database. Nothing about this changes the response sent to a visitor.
+On Almaz this maps to `/srv/apps/management/data/caddy/logs/www2`. Mount only that directory read-only into the observatory container. The dedicated directory and the `OBS_ALLOWED_HOSTS=www2.onnwee.me` check prevent other virtual hosts from entering the database. Nothing about this changes the response sent to a visitor.
 
 ## Rotation
 
