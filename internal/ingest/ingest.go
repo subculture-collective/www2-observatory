@@ -144,7 +144,14 @@ func (i *Ingestor) tailFile(conn *sql.DB, path, kind string) (int, error) {
 	if err != nil {
 		return 0, err
 	}
-	if !strings.HasSuffix(path, ".gz") && info.Size() < offset {
+	archive := strings.HasSuffix(path, ".gz")
+	if archive && offset == info.Size() {
+		// A rotated archive does not change once written, and its state holds
+		// the compressed size it was fully read at. Reading it again on every
+		// poll decompressed and re-parsed the whole archive each second.
+		return 0, nil
+	}
+	if !archive && info.Size() < offset {
 		offset = 0
 	}
 
@@ -155,7 +162,7 @@ func (i *Ingestor) tailFile(conn *sql.DB, path, kind string) (int, error) {
 	defer file.Close()
 
 	var reader io.Reader = file
-	if strings.HasSuffix(path, ".gz") {
+	if archive {
 		gz, err := gzip.NewReader(file)
 		if err != nil {
 			return 0, err
@@ -203,7 +210,11 @@ func (i *Ingestor) tailFile(conn *sql.DB, path, kind string) (int, error) {
 			count += inserted
 		}
 	}
-	if err := db.SetState(conn, source, inode, lineReader.offset); err != nil {
+	final := lineReader.offset
+	if archive {
+		final = info.Size()
+	}
+	if err := db.SetState(conn, source, inode, final); err != nil {
 		return count, err
 	}
 	return count, nil
