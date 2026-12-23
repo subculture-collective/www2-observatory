@@ -653,7 +653,7 @@ def render_option4(conn: sqlite3.Connection) -> str:
         </div>
         <div class="tactical-stats">
             <span>HOST: <strong>www2.onnwee.me</strong></span>
-            <span>NODE: <strong>almaz-01</strong></span>
+            <span>NODE: <strong>www2-01</strong></span>
             <span>PRIVACY: <strong>HMAC-256</strong></span>
         </div>
         <div class="palette-selector">
@@ -775,7 +775,7 @@ def render_option4(conn: sqlite3.Connection) -> str:
             <div class="pane-content">
                 <div class="diag-row">
                     <span class="diag-label">OBSERVATORY NODE:</span>
-                    <span class="diag-val" style="color:var(--accent);">almaz.onnwee.me (SOYUZ)</span>
+                    <span class="diag-val" style="color:var(--accent);">www2-01</span>
                 </div>
                 <div class="diag-row">
                     <span class="diag-label">MONITORED TARGET:</span>

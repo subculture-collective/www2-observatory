@@ -1,9 +1,5 @@
-http://auth.onnwee.me {
-    reverse_proxy authelia:9091
-}
-
-http://observatory.onnwee.me {
-    import authelia
+http://observatory.example.org {
+    import login
     reverse_proxy www2-observatory:9099
     header {
         Strict-Transport-Security "max-age=31536000"

@@ -64,7 +64,7 @@ def line(ts: float, client_ip: str, method: str, uri: str, status: int, ua: str,
         resp["Location"] = [location]
     return json.dumps({
         "ts": round(ts, 3),
-        "request": {"host": HOST, "remote_ip": "172.20.0.249", "client_ip": client_ip, "method": method, "uri": uri, "headers": headers},
+        "request": {"host": HOST, "remote_ip": "172.18.0.2", "client_ip": client_ip, "method": method, "uri": uri, "headers": headers},
         "status": status,
         "size": size if size is not None else (random.randint(300, 14000) if status < 400 else random.randint(120, 600)),
         "resp_headers": resp,
@@ -129,7 +129,7 @@ def main() -> None:
     # Operator probes: marked, read-only.
     for d in range(0, args.days, 2):
         t = start + d * 86400 + 4 * 3600
-        addr = "10.0.0.50"
+        addr = "10.1.2.3"
         for p in ["/", "/help.txt", "/feed.json", "/reference/"]:
             add(t, addr, "GET", f"{p}?obs_probe=qualification-{d:02d}", 200, "Deadweb-Operator/1.0", "*/*", "", "text/plain; charset=utf-8" if p.endswith(".txt") else "text/html; charset=utf-8")
             t += 1

@@ -9,8 +9,8 @@ services:
       - ./backups:/backups
       # This directory must contain only www2.onnwee.me access logs.
       - ${CADDY_LOG_DIR:-/var/log/caddy/www2}:/logs:ro
-      # Relay ledgers (guestbook, wall, notes, files, events) pulled from
-      # Dozor by www2-relay-ledger-sync.timer. Read-only; set OBS_RELAY_DIR=/relay.
+      # Relay ledgers (guestbook, wall, notes, files, events) copied from
+      # the relay's host. Read-only; set OBS_RELAY_DIR=/relay.
       - ./relay-ledger:/relay:ro
     ports:
       # Intentionally private to the host. Reach it over SSH tunnel/VPN if needed.

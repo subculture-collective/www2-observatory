@@ -341,7 +341,7 @@ export function Writes() {
                 ),
               },
             ]}
-            empty="no relay ledger events in this window. the ledger is synced from Dozor every minute; the access log above is the request-side view."
+            empty="no relay ledger events in this window. the ledger is synced from the relay's host every minute; the access log above is the request-side view."
           />
         </Panel>
         <Panel
