@@ -20,7 +20,7 @@ www2.onnwee.me {
 }
 ```
 
-On Almaz this maps to `/srv/apps/management/data/caddy/logs/www2`. Mount only that directory read-only into the observatory container. The dedicated directory and the `OBS_ALLOWED_HOSTS=www2.onnwee.me` check prevent other virtual hosts from entering the database. Nothing about this changes the response sent to a visitor.
+Set `CADDY_LOG_DIR` to the host directory behind `/data/logs/www2`, and mount only that directory read-only into the observatory container. The dedicated directory and the `OBS_ALLOWED_HOSTS=www2.onnwee.me` check prevent other virtual hosts from entering the database. Nothing about this changes the response sent to a visitor.
 
 ## Rotation
 
@@ -30,11 +30,11 @@ The configuration above keeps raw logs for up to 30 days and 100 files of 50 MiB
 
 ## Dashboard exposure
 
-`docker-compose.yml` publishes the dashboard only on `127.0.0.1:9099`. On Almaz, expose `observatory.onnwee.me` through Caddy with the existing Authelia forward-auth endpoint, and restrict the Authelia policy to user `onnwee` with two-factor authentication. Keep Observatory's own access log outside `/data/logs/www2`.
+`docker-compose.yml` publishes the dashboard only on `127.0.0.1:9099`. To reach it from elsewhere, put it behind a reverse proxy with a login, and allow only your own account, with two-factor authentication. Keep Observatory's own access log outside `/data/logs/www2`.
 
-Both `observatory.onnwee.me` and the Authelia portal `auth.onnwee.me` need proxied DNS records targeting Almaz's existing Cloudflare Tunnel. See `deploy/almaz/README.md`.
+See [deploy/README.md](../deploy/README.md) for an example site.
 
-Without that edge route, use an SSH tunnel or your existing private VPN:
+Without a reverse proxy, use an SSH tunnel:
 
 ```sh
 ssh -L 9099:127.0.0.1:9099 your-server

@@ -34,14 +34,14 @@ func TestRelay(t *testing.T) {
 }
 
 func TestCaddyAttributionPolicy(t *testing.T) {
-	line := `{"request":{"remote_ip":"172.20.0.249","client_ip":"203.0.113.42","uri":"/","headers":{"CF-Connecting-IP":["198.51.100.99"]}}}`
+	line := `{"request":{"remote_ip":"172.18.0.2","client_ip":"203.0.113.42","uri":"/","headers":{"CF-Connecting-IP":["198.51.100.99"]}}}`
 	peer, _ := ParseCaddyLine(line)
 	client, _ := ParseCaddyLineWithPolicy(line, true)
-	if peer.RemoteIP != "172.20.0.249" || client.RemoteIP != "203.0.113.42" || client.Attribution != "caddy-client-v2" {
+	if peer.RemoteIP != "172.18.0.2" || client.RemoteIP != "203.0.113.42" || client.Attribution != "caddy-client-v2" {
 		t.Fatalf("attribution policy mismatch: %#v %#v", peer, client)
 	}
-	missing, _ := ParseCaddyLineWithPolicy(`{"request":{"remote_ip":"172.20.0.249","client_ip":"invalid","headers":{"CF-Connecting-IP":["198.51.100.99"]}}}`, true)
-	if missing.RemoteIP != "172.20.0.249" || missing.Attribution != "peer-v1" {
+	missing, _ := ParseCaddyLineWithPolicy(`{"request":{"remote_ip":"172.18.0.2","client_ip":"invalid","headers":{"CF-Connecting-IP":["198.51.100.99"]}}}`, true)
+	if missing.RemoteIP != "172.18.0.2" || missing.Attribution != "peer-v1" {
 		t.Fatal("invalid computed client must fall back to peer, never headers")
 	}
 	if _, err := ParseCaddyLine(`{"request":{"uri":"/%zz"}}`); err == nil {

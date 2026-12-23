@@ -62,7 +62,7 @@ made during verification.
 
 The private observatory is a separate service from the public relay. Deployment
 must preserve its SQLite database, pseudonym key, environment, log mounts,
-ledger sync, private listener, and Authelia boundary. Take and independently
+ledger sync, private listener, and login boundary. Take and independently
 verify a database/key backup and retain the running image before cutover.
 
 Startup backfills only four additive diagnostic columns from retained request

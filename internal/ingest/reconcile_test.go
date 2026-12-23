@@ -11,8 +11,8 @@ import (
 func TestReconcilePreservesOriginalsAndIsIdempotent(t *testing.T) {
 	dir := t.TempDir()
 	log := filepath.Join(dir, "access.jsonl")
-	lines := []byte("{\"ts\":1000,\"request\":{\"host\":\"www2.onnwee.me\",\"remote_ip\":\"172.20.0.249\",\"client_ip\":\"203.0.113.42\",\"uri\":\"/\",\"method\":\"GET\"},\"status\":200}\n" +
-		"{\"ts\":3000,\"request\":{\"host\":\"www2.onnwee.me\",\"remote_ip\":\"172.20.0.249\",\"client_ip\":\"203.0.113.43\",\"uri\":\"/help.txt\",\"method\":\"GET\"},\"status\":200}\n")
+	lines := []byte("{\"ts\":1000,\"request\":{\"host\":\"www2.onnwee.me\",\"remote_ip\":\"172.18.0.2\",\"client_ip\":\"203.0.113.42\",\"uri\":\"/\",\"method\":\"GET\"},\"status\":200}\n" +
+		"{\"ts\":3000,\"request\":{\"host\":\"www2.onnwee.me\",\"remote_ip\":\"172.18.0.2\",\"client_ip\":\"203.0.113.43\",\"uri\":\"/help.txt\",\"method\":\"GET\"},\"status\":200}\n")
 	if err := os.WriteFile(log, lines, 0600); err != nil {
 		t.Fatal(err)
 	}

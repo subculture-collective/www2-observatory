@@ -756,7 +756,7 @@ def render_dashboard(conn: sqlite3.Connection) -> str:
             </span>
             <span class="live-badge"><span class="pulse-dot"></span> PASSIVE INGEST (WAL)</span>
             <span class="pill">HOST: www2.onnwee.me</span>
-            <span class="pill" style="color:var(--cyan); background:rgba(79,214,200,0.12);">NODE: almaz-01</span>
+            <span class="pill" style="color:var(--cyan); background:rgba(79,214,200,0.12);">NODE: www2-01</span>
         </div>
         <div class="header-right">
             <div class="palette-group">
@@ -881,7 +881,7 @@ def render_dashboard(conn: sqlite3.Connection) -> str:
             <div class="pane-content">
                 <div class="diag-row">
                     <span class="diag-label">OBSERVATORY NODE:</span>
-                    <span class="diag-val" style="color:var(--accent);">almaz.onnwee.me (SOYUZ)</span>
+                    <span class="diag-val" style="color:var(--accent);">www2-01</span>
                 </div>
                 <div class="diag-row">
                     <span class="diag-label">MONITORED TARGET:</span>

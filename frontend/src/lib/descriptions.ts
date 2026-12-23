@@ -247,7 +247,7 @@ export const D: Record<string, Description> = {
   },
   relayStream: {
     title: "Relay ledger events",
-    what: "Rows from the relay's own append-only ledgers, synced from Dozor about once a minute: stored guestbook entries, wall posts, note versions, and files (with scrubbed content), plus the relay's request record for each stored write (method, status, request path).",
+    what: "Rows from the relay's own append-only ledgers, synced from the relay's host about once a minute: stored guestbook entries, wall posts, note versions, and files (with scrubbed content), plus the relay's request record for each stored write (method, status, request path).",
     determines:
       "What was actually stored, as opposed to what was requested. A GET that the relay deduplicated or refused has no ledger row.",
     why: "The access log sees requests; the ledger sees results. Together they separate attempts from stored writes, and the 'stored' column on the objects table comes from here.",

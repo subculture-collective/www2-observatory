@@ -60,7 +60,7 @@
       "id": "geocities-style-v1",
       "date": "2026-09-23",
       "scope": "public intervention",
-      "description": "Visual restyle of the HTML surface deployed at about 23:27 UTC: self-hosted animated SVG decorations, starfield, marquees, 88x31 buttons, and a webring box. Existing page copy, links, and text/JSON representations unchanged; added decorative homepage and footer lines. No JavaScript, no seeded messages. Prior image tagged deadweb-relay:before-geocities-20260923 on Dozor.",
+      "description": "Visual restyle of the HTML surface deployed at about 23:27 UTC: self-hosted animated SVG decorations, starfield, marquees, 88x31 buttons, and a webring box. Existing page copy, links, and text/JSON representations unchanged; added decorative homepage and footer lines. No JavaScript, no seeded messages. Prior image tagged deadweb-relay:before-geocities-20260923.",
       "resources": [
         {
           "path": "/static/style.css",
@@ -80,7 +80,7 @@
       "id": "web-revival-v1",
       "date": "2026-09-25",
       "scope": "public intervention",
-      "description": "Web-revival restyle deployed to Dozor 2026-09-25 19:55Z (public verification delayed by an Almaz docker outage). Three-column GeoCities-style collage homepage, tiled SVG backgrounds, new 88x31 buttons and a PNG site button. New authored pages: what's new (/whatsnew.html, /recent.txt), /now.html, curated links (/links.html, /links.txt, /blogroll.opml), /webring/ with Hotline Webring hooks, /buttons.html, /sitemap.html, /sitemap.txt, stateless /cgi-bin/ utilities, /uptime.txt, and /chat/ (the wall as a meta-refresh chat room). Guestbook accepts optional homepage and mood fields; notes gained folder listings and If-None-Match; wall accepts JSON. No JavaScript, no seeded messages, no AI-addressed text. Record: docs/WEB-REVIVAL-2026-09-25.md. Writes by link: GET /wall/?post=, /guestbook/?body=, /notes/<path>?set=|append= store once per identical request; robots.txt disallows the parameters; event method distinguishes GET writes.",
+      "description": "Web-revival restyle deployed 2026-09-25 19:55Z (public verification delayed by a Docker outage). Three-column GeoCities-style collage homepage, tiled SVG backgrounds, new 88x31 buttons and a PNG site button. New authored pages: what's new (/whatsnew.html, /recent.txt), /now.html, curated links (/links.html, /links.txt, /blogroll.opml), /webring/ with Hotline Webring hooks, /buttons.html, /sitemap.html, /sitemap.txt, stateless /cgi-bin/ utilities, /uptime.txt, and /chat/ (the wall as a meta-refresh chat room). Guestbook accepts optional homepage and mood fields; notes gained folder listings and If-None-Match; wall accepts JSON. No JavaScript, no seeded messages, no AI-addressed text. Record: docs/WEB-REVIVAL-2026-09-25.md. Writes by link: GET /wall/?post=, /guestbook/?body=, /notes/<path>?set=|append= store once per identical request; robots.txt disallows the parameters; event method distinguishes GET writes.",
       "resources": [
         {
           "path": "/static/style.css",
@@ -116,13 +116,13 @@
       "id": "observatory-v2",
       "date": "2026-09-25",
       "scope": "private measurement",
-      "description": "Observatory redesigned as pages (overview, traffic, funnel, fingerprints, writes, events, interventions, system, glossary) with per-view descriptions. New aggregations: per-fingerprint listing and detail, written objects with reads and cross-source reads, representations, hour x weekday heatmap, entrances, ingest state. Writes by link (GET with post=, body=, set=, append=) are now recognised: new link_write column, counted as HTTP-confirmed writes (upper bound), object keys for notes and guestbook. Resource list extended to the new relay pages. Dashboard link to the public site removed. Relay ledgers (guestbook, wall, notes, files, events) are now synced from Dozor every minute and ingested as relay events with an event_key. No public change; built, deployed to Almaz 2026-09-25 20:02Z after the docker daemon there recovered from an unrelated upgrade restart."
+      "description": "Observatory redesigned as pages (overview, traffic, funnel, fingerprints, writes, events, interventions, system, glossary) with per-view descriptions. New aggregations: per-fingerprint listing and detail, written objects with reads and cross-source reads, representations, hour x weekday heatmap, entrances, ingest state. Writes by link (GET with post=, body=, set=, append=) are now recognised: new link_write column, counted as HTTP-confirmed writes (upper bound), object keys for notes and guestbook. Resource list extended to the new relay pages. Dashboard link to the public site removed. Relay ledgers (guestbook, wall, notes, files, events) are now synced from the relay's host every minute and ingested as relay events with an event_key. No public change; built, deployed 2026-09-25 20:02Z after the Docker daemon recovered from an unrelated upgrade restart."
     },
     {
       "id": "relay-writes-restored",
       "date": "2026-09-25",
       "scope": "public intervention",
-      "description": "Fixed data directory ownership on Dozor (chown 1000:1000). Since the 2026-09-21 deployment the relay container could not write its ledgers or request log, so every public write returned 500 and no relay events were recorded; guestbook, wall, note, and file writes work from 19:55Z. Earlier zero write counts partly reflect this defect, not only absence of writers. Three operator-marked verification writes were made (two note versions at /notes/webmaster/deploy-check, one wall post). Record: docs/DEPLOYMENT-2026-09-25.md."
+      "description": "Fixed data directory ownership on the relay's host. Since the 2026-09-21 deployment the relay container could not write its ledgers or request log, so every public write returned 500 and no relay events were recorded; guestbook, wall, note, and file writes work from 19:55Z. Earlier zero write counts partly reflect this defect, not only absence of writers. Three operator-marked verification writes were made (two note versions at /notes/webmaster/deploy-check, one wall post). Record: docs/DEPLOYMENT-2026-09-25.md."
     }
   ]
 }
